@@ -1,3 +1,5 @@
+import { getRandomItem } from "./get-random-item";
+
 const taglines = [
   "Because Crabigator said one review wasn't enough.",
   "For when you forgot that kanji... again.",
@@ -19,5 +21,4 @@ const taglines = [
   "The only thing you're leveling up is your ability to forget faster.",
 ];
 
-export const getTagline = (): string =>
-  taglines[Math.floor(Math.random() * taglines.length)] as string;
+export const getTagline = (): string => getRandomItem(taglines) as string;

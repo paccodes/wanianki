@@ -22,6 +22,7 @@ export { getPooledLeeches } from "./get-pooled-leeches";
 export { getPrimaryKanjiReading } from "./get-primary-kanji-reading";
 export { getRadicalCombination } from "./get-radical-combination";
 export { getRadicalImageUrl } from "./get-radical-image-url";
+export { getRandomItem } from "./get-random-item";
 export { getReviewStatisticsUrl } from "./get-review-statistics-url";
 export { getShuffledArray } from "./get-shuffled-array";
 export { getSlugFromSubjectType } from "./get-slug-from-subject-type";
