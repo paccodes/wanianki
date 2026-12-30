@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref } from "vue";
 
+import { version } from "../../package.json";
+
 import {
   ApiKeyDialog,
   BaseButton,
@@ -142,7 +144,7 @@ const handleApiKeySubmit = (apiKey: string, purpose: ApiKeyPurpose) => {
             href="https://github.com/paccodes/wanianki"
             target="_blank"
             rel="noopener noreferrer"
-            title="View source"
+            :title="`View source (v${version})`"
           >
             <svg viewBox="0 0 24 24" class="github-icon">
               <path
