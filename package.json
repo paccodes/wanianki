@@ -14,9 +14,9 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@fontsource/noto-sans-jp": "^5.3.0",
-    "@fontsource/noto-sans-sc": "^5.3.0",
-    "@fontsource/roboto-mono": "^5.3.0",
+    "@fontsource/noto-sans-jp": "^6.0.1",
+    "@fontsource/noto-sans-sc": "^6.0.1",
+    "@fontsource/roboto-mono": "^6.0.1",
     "axios": "^1.20.0",
     "vue": "^3.5.43",
     "vue-router": "^5.3.1",

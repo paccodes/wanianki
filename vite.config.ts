@@ -14,7 +14,9 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
       workbox: {
-        globPatterns: ["**/*.{js,css,html,ico,png,svg,woff,woff2}"],
+        globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
+        // 2.5 MB of rare characters, too heavy to download for every user
+        globIgnores: ["**/noto-sans-sc-extra-*"],
       },
       manifest: {
         name: "WaniAnki",

@@ -237,7 +237,7 @@ input {
 }
 
 .japanese {
-  font-family: 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans SC Radicals', sans-serif;
+  font-family: 'Noto Sans JP', 'Noto Sans SC Radicals', 'Noto Sans SC', sans-serif;
 }
 
 .section .japanese {
