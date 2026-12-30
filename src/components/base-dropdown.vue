@@ -2,13 +2,9 @@
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 
 import { chevronDownIconPath } from "../icon-paths";
+import type { DropdownOption } from "../types";
 
 import BaseIcon from "./base-icon.vue";
-
-export interface DropdownOption<T extends string = string> {
-  value: T;
-  label: string;
-}
 
 const props = defineProps<{
   options: DropdownOption[];

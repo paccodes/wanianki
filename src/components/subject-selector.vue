@@ -2,11 +2,16 @@
 import { computed, toRef } from "vue";
 
 import { useSubjectSelection } from "../composables";
-import type { ReviewSubject, SrsStageFilter, SubjectType } from "../types";
+import type {
+  DropdownOption,
+  ReviewSubject,
+  SrsStageFilter,
+  SubjectType,
+} from "../types";
 import { capitalize, getPluralizedQuantity } from "../utils";
 
 import BaseButton from "./base-button.vue";
-import BaseDropdown, { type DropdownOption } from "./base-dropdown.vue";
+import BaseDropdown from "./base-dropdown.vue";
 import LeechFlagButton from "./leech-flag-button.vue";
 import SubjectCard from "./subject-card.vue";
 import SubjectChip from "./subject-chip.vue";
