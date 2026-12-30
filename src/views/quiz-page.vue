@@ -1,8 +1,14 @@
 <script setup lang="ts">
+import "@fontsource/dela-gothic-one/400.css";
+import "@fontsource/klee-one/400.css";
+import "@fontsource/noto-serif-jp/400.css";
+import "@fontsource/yuji-syuku/400.css";
+import "@fontsource/yusei-magic/400.css";
+
 import { computed } from "vue";
 
 import { RadicalView, ReviewHeader, ReviewNavigation } from "../components";
-import { useQuizNavigation } from "../composables";
+import { useQuizFont, useQuizNavigation } from "../composables";
 import type { Kanji, Radical, Vocabulary } from "../types";
 import { getRadicalImageUrl } from "../utils";
 
@@ -16,6 +22,8 @@ const {
   onInput,
   onNavigate,
 } = useQuizNavigation();
+
+const fontFamily = useQuizFont({ subject, quizType });
 
 const url = computed<string | undefined>(() =>
   subjectType.value === "radical" && subject.value
@@ -42,8 +50,14 @@ const characters = computed<string | null>(() =>
         :characters="characters"
         :url="url"
         :size="'clamp(72px, 24vw, 192px)'"
+        :style="{ fontFamily }"
       />
-      <p v-else :class="subjectType" class="characters japanese">
+      <p
+        v-else
+        :class="subjectType"
+        class="characters japanese"
+        :style="{ fontFamily }"
+      >
         {{ characters }}
       </p>
       <p
@@ -148,6 +162,7 @@ const characters = computed<string | null>(() =>
 
 .characters {
   margin: 0;
+  line-height: 1.45;
   text-shadow: 0 4px 20px var(--text-shadow-color);
 }
 

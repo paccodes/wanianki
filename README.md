@@ -11,6 +11,7 @@ A lightweight web application that **fetches review subjects from your WaniKani 
 - 🗂️ **Saved review decks** — save your current selection as a named deck and load it later for quick access.
 - 🐛 **Leech drilling** — pool the items you keep missing from your review statistics, your own pins, look-alike kanji and bundled lists of commonly confused items, then drill them as a deck.
 - 🔄 **Sync with WaniKani** — refresh your SRS stages and fetch new subjects when you level up, re-entering your API token just for that request.
+- 🖋️ **Quiz fonts** — take quizzes in the font of your choice, or in a random one for each question, to learn to recognize characters beyond a single typeface.
 - 📊 **Quiz summary** — view your quiz results and create a new deck from incorrect answers to focus your practice.
 - ⌨️ **Easy keyboard navigation** — use keyboard shortcuts to easily navigate through review subjects.
 - 🔒 **API token safety** — the API token is never written to storage. It is held in memory only while a request is in flight, then discarded.
@@ -38,6 +39,8 @@ A read-only mode for reviewing subject details. Displays the full breakdown of e
 ![quiz-mode](./assets/quiz-mode.png)
 
 An interactive mode that tests your knowledge. You'll be prompted to type in either the meaning or reading of each subject. Answers are validated as you go — readings require an exact hiragana match, while meanings allow for close answers using fuzzy matching.
+
+Use the font menu on the dashboard (shown in quiz mode only) to choose how characters are drawn: the standard sans serif, a print serif, a pencil, brush or marker handwriting style, or heavy poster lettering. Pick **Random font** to get a different font on each question. Radicals that only exist as images are not affected. The fonts are bundled with the app, so this works offline too.
 
 ### Quiz Summary
 

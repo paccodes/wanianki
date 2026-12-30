@@ -14,9 +14,14 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@fontsource/dela-gothic-one": "^6.0.1",
+    "@fontsource/klee-one": "^6.0.1",
     "@fontsource/noto-sans-jp": "^6.0.1",
     "@fontsource/noto-sans-sc": "^6.0.1",
+    "@fontsource/noto-serif-jp": "^6.0.1",
     "@fontsource/roboto-mono": "^6.0.1",
+    "@fontsource/yuji-syuku": "^6.0.1",
+    "@fontsource/yusei-magic": "^6.0.1",
     "axios": "^1.20.0",
     "vue": "^3.5.43",
     "vue-router": "^5.3.1",

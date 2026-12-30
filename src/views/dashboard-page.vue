@@ -6,6 +6,7 @@ import {
   BaseButton,
   BaseHeader,
   BaseIcon,
+  BaseSelect,
   BaseSpinner,
   BaseSwitch,
   DeckDialog,
@@ -14,6 +15,7 @@ import {
 } from "../components";
 import {
   isQuizMode,
+  quizFont,
   shouldShuffle,
   useDashboard,
   useDecks,
@@ -30,6 +32,7 @@ import {
   lightIconPath,
   syncIconPath,
 } from "../icon-paths";
+import { QUIZ_FONT_OPTIONS } from "../quiz-fonts";
 import type { ApiKeyPurpose } from "../types";
 
 const { theme, toggleTheme } = useTheme();
@@ -164,10 +167,12 @@ const handleApiKeySubmit = (apiKey: string, purpose: ApiKeyPurpose) => {
     <div class="control-section">
       <base-switch
         v-model="shouldShuffle"
+        class="shuffle-switch"
         off-label="Ordered"
         on-label="Shuffled"
       />
       <base-button
+        :class="{ 'full-row': !isQuizMode }"
         title="Start a fresh review session"
         :left-icon-path="bookIconPath"
         :disabled="!canReview"
@@ -175,11 +180,20 @@ const handleApiKeySubmit = (apiKey: string, purpose: ApiKeyPurpose) => {
       >
         Start review
       </base-button>
-      <base-switch
-        v-model="isQuizMode"
-        off-label="Study mode"
-        on-label="Quiz mode"
-      />
+      <div class="mode-options">
+        <base-switch
+          v-model="isQuizMode"
+          class="mode-switch"
+          off-label="Study mode"
+          on-label="Quiz mode"
+        />
+        <base-select
+          v-if="isQuizMode"
+          v-model="quizFont"
+          label="Quiz font"
+          :options="QUIZ_FONT_OPTIONS"
+        />
+      </div>
     </div>
   </div>
   <deck-dialog
@@ -327,6 +341,15 @@ const handleApiKeySubmit = (apiKey: string, purpose: ApiKeyPurpose) => {
   grid-area: control;
 }
 
+.mode-options {
+  display: flex;
+  height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
 @media (width <= 992px) {
   .text {
     display: flex;
@@ -355,22 +378,29 @@ const handleApiKeySubmit = (apiKey: string, purpose: ApiKeyPurpose) => {
 
   .control-section {
     display: grid;
+    justify-content: center;
     padding: 16px;
     gap: 12px;
-    grid-template-columns: 1fr;
+    grid-template-columns: auto auto;
     justify-items: center;
   }
 
-  .control-section > :first-child {
-    order: 2;
+  .mode-options {
+    display: contents;
   }
 
-  .control-section > :nth-child(2) {
-    order: 3;
+  .mode-switch,
+  .shuffle-switch {
+    order: -1;
+    grid-column: 1 / -1;
   }
 
-  .control-section > :last-child {
-    order: 1;
+  .mode-switch {
+    order: -2;
+  }
+
+  .full-row {
+    grid-column: 1 / -1;
   }
 
   .text {

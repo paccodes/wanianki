@@ -5,6 +5,7 @@ export const VOCABULARY_KEY = "VOCABULARY";
 export const THEME_KEY = "THEME";
 export const SHUFFLE_KEY = "SHUFFLE";
 export const QUIZ_MODE_KEY = "QUIZ_MODE";
+export const QUIZ_FONT_KEY = "QUIZ_FONT";
 export const DECKS_KEY = "DECKS";
 export const REVIEW_STATISTICS_KEY = "REVIEW_STATISTICS";
 export const MANUAL_LEECHES_KEY = "MANUAL_LEECHES";

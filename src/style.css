@@ -9,6 +9,9 @@
 
 
 :root {
+  /* Fonts - the small radicals font comes before Noto Sans SC, which would load a 2.5 MB file for them */
+  --japanese-font-family: 'Noto Sans JP', 'Noto Sans SC Radicals', 'Noto Sans SC', sans-serif;
+
   /* Color palette - dark */
   --fuji-white: #dcd7ba;
   --old-white: #c8c093;
@@ -237,7 +240,7 @@ input {
 }
 
 .japanese {
-  font-family: 'Noto Sans JP', 'Noto Sans SC Radicals', 'Noto Sans SC', sans-serif;
+  font-family: var(--japanese-font-family);
 }
 
 .section .japanese {

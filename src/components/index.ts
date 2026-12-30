@@ -4,6 +4,7 @@ import BaseDropdown from "./base-dropdown.vue";
 import BaseHeader from "./base-header.vue";
 import BaseIcon from "./base-icon.vue";
 import BaseSection from "./base-section.vue";
+import BaseSelect from "./base-select.vue";
 import BaseSpinner from "./base-spinner.vue";
 import BaseSwitch from "./base-switch.vue";
 import DeckDialog from "./deck-dialog.vue";
@@ -27,6 +28,7 @@ export {
   BaseHeader,
   BaseIcon,
   BaseSection,
+  BaseSelect,
   BaseSpinner,
   BaseSwitch,
   DeckDialog,
