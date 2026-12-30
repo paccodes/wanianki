@@ -95,7 +95,7 @@ const handleApiKeySubmit = (apiKey: string, purpose: ApiKeyPurpose) => {
         <span class="header-actions">
           <span class="separator">·&nbsp;</span>
           <button
-            class="theme-toggle"
+            class="icon-button"
             :title="
               theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
             "
@@ -108,14 +108,14 @@ const handleApiKeySubmit = (apiKey: string, purpose: ApiKeyPurpose) => {
             />
           </button>
           <button
-            class="decks-toggle"
+            class="icon-button"
             title="Manage saved decks"
             @click="openDeckDialog"
           >
             <base-icon :path="cardsStackIconPath" width="24px" height="24px" />
           </button>
           <button
-            class="leeches-toggle"
+            class="icon-button leeches-toggle"
             :title="`Drill leeches (${leeches.length})`"
             :disabled="isSyncingLeeches"
             @click="openLeechDialog"
@@ -126,7 +126,7 @@ const handleApiKeySubmit = (apiKey: string, purpose: ApiKeyPurpose) => {
             </span>
           </button>
           <button
-            class="refresh-button"
+            class="icon-button refresh-button"
             :class="{ refreshing: isRefreshing }"
             title="Check for level changes"
             :disabled="isRefreshing"
@@ -161,7 +161,7 @@ const handleApiKeySubmit = (apiKey: string, purpose: ApiKeyPurpose) => {
         @clear="handleClearSubjectIds"
       />
     </div>
-    <div class="control-section section">
+    <div class="control-section">
       <base-switch
         v-model="shouldShuffle"
         off-label="Ordered"
@@ -213,21 +213,9 @@ const handleApiKeySubmit = (apiKey: string, purpose: ApiKeyPurpose) => {
   height: 100%;
   gap: 16px;
   grid-template:
-    "header header header" auto
-    "subject-selection subject-selection subject-selection" 1fr
-    "control control control" auto / 1fr 1fr 1fr;
-}
-
-.section {
-  padding: 16px 20px;
-  border: 1px solid var(--background-color-3);
-  border-radius: var(--radius-md);
-  background: linear-gradient(
-    180deg,
-    var(--background-color-1) 0%,
-    var(--background-color-transparent) 100%
-  );
-  box-shadow: var(--shadow-md);
+    "header" auto
+    "subject-selection" 1fr
+    "control" auto / 1fr;
 }
 
 .text {
@@ -246,10 +234,7 @@ const handleApiKeySubmit = (apiKey: string, purpose: ApiKeyPurpose) => {
   margin-inline: 8px;
 }
 
-.refresh-button,
-.theme-toggle,
-.decks-toggle,
-.leeches-toggle {
+.icon-button {
   display: inline-flex;
   align-items: center;
   border: none;
@@ -269,18 +254,12 @@ const handleApiKeySubmit = (apiKey: string, purpose: ApiKeyPurpose) => {
   position: relative;
 }
 
-.refresh-button:disabled,
-.theme-toggle:disabled,
-.decks-toggle:disabled,
-.leeches-toggle:disabled {
+.icon-button:disabled {
   cursor: not-allowed;
   opacity: 0.6;
 }
 
-.refresh-button:hover:not(:disabled),
-.theme-toggle:hover:not(:disabled),
-.decks-toggle:hover:not(:disabled),
-.leeches-toggle:hover:not(:disabled) {
+.icon-button:hover:not(:disabled) {
   color: var(--primary-color);
 }
 
@@ -336,8 +315,16 @@ const handleApiKeySubmit = (apiKey: string, purpose: ApiKeyPurpose) => {
   display: flex;
   align-items: center;
   justify-content: space-evenly;
+  padding: 12px 20px;
+  border: 1px solid var(--background-color-3);
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    180deg,
+    var(--background-color-1) 0%,
+    var(--background-color-transparent) 100%
+  );
+  box-shadow: var(--shadow-md);
   grid-area: control;
-  padding-block: 12px;
 }
 
 @media (width <= 992px) {
@@ -364,10 +351,6 @@ const handleApiKeySubmit = (apiKey: string, purpose: ApiKeyPurpose) => {
   .dashboard-page {
     padding: 12px;
     gap: 12px;
-    grid-template:
-      "header" auto
-      "subject-selection" 1fr
-      "control" auto / 1fr;
   }
 
   .control-section {
@@ -402,23 +385,8 @@ const handleApiKeySubmit = (apiKey: string, purpose: ApiKeyPurpose) => {
     gap: 8px;
   }
 
-  .section {
-    padding: 12px 16px;
-  }
-
-  .separator {
-    margin-inline: 4px;
-  }
-
+  .icon-button,
   .refresh-button {
-    margin-right: 6px;
-  }
-
-  .theme-toggle {
-    margin-right: 6px;
-  }
-
-  .decks-toggle {
     margin-right: 6px;
   }
 
