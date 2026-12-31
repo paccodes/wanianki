@@ -11,7 +11,8 @@
     "stylelint": "stylelint \"**/*.{vue,css}\" --fix",
     "type-check": "vue-tsc -b",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "upgrade-dependencies": "npx npm-check-updates --interactive --format group"
   },
   "dependencies": {
     "@fontsource/dela-gothic-one": "^6.0.1",
