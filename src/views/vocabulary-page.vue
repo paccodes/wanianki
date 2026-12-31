@@ -84,8 +84,7 @@ const wordType = computed<string | null>(() =>
           v-for="contextSentence in vocabulary.context_sentences"
           :key="contextSentence.en"
         >
-          <span class="japanese">{{ contextSentence.ja }}</span
-          ><br />
+          <span class="japanese">{{ contextSentence.ja }}</span><br />
           <span>{{ contextSentence.en }}</span>
         </p>
       </base-section>
