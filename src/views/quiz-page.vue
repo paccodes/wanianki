@@ -74,7 +74,6 @@ const characters = computed<string | null>(() =>
         class="input"
         :class="`${validationResult} ${quizType === 'reading' ? 'japanese' : ''}`"
         :value="inputValue"
-        autofocus
         :placeholder="`Type in the ${quizType}...`"
         :disabled="validationResult.includes('correct')"
         :aria-invalid="

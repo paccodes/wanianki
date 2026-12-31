@@ -199,6 +199,8 @@ export const useQuizNavigation = (): ReturnValue => {
       router.push("/");
     }
 
+    inputRef.value?.focus();
+
     window.addEventListener("keydown", onKeyDownEventListener);
   });
 
