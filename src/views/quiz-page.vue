@@ -23,8 +23,6 @@ const {
   onNavigate,
 } = useQuizNavigation();
 
-const fontFamily = useQuizFont({ subject, quizType });
-
 const url = computed<string | undefined>(() =>
   subjectType.value === "radical" && subject.value
     ? getRadicalImageUrl((subject.value as Radical).character_images)
@@ -35,6 +33,17 @@ const characters = computed<string | null>(() =>
     ? (subject.value as Kanji | Radical | Vocabulary).characters
     : null,
 );
+
+const { fontFamily, isFontReady } = useQuizFont({
+  subject,
+  quizType,
+  characters,
+});
+
+const questionStyle = computed(() => ({
+  fontFamily: fontFamily.value,
+  visibility: isFontReady.value ? undefined : ("hidden" as const),
+}));
 </script>
 
 <template>
@@ -50,13 +59,13 @@ const characters = computed<string | null>(() =>
         :characters="characters"
         :url="url"
         :size="'clamp(72px, 24vw, 192px)'"
-        :style="{ fontFamily }"
+        :style="questionStyle"
       />
       <p
         v-else
         :class="subjectType"
         class="characters japanese"
-        :style="{ fontFamily }"
+        :style="questionStyle"
       >
         {{ characters }}
       </p>

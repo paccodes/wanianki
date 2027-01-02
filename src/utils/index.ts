@@ -42,6 +42,7 @@ export { getVocabularyReadings } from "./get-vocabulary-readings";
 export { isQuizType } from "./is-quiz-type";
 export { isSubjectType } from "./is-subject-type";
 export { isSubscriptionValid } from "./is-subscription-valid";
+export { loadFont } from "./load-font";
 export { matchesSrsFilters } from "./matches-srs-filters";
 export { parseSlug } from "./parse-slug";
 export { resolveCuratedLeeches } from "./resolve-curated-leeches";
